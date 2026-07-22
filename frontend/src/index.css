@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-border-soft: #e2e5ec;
+  --color-ink: #10131a;
+  --color-ink-muted: #5b6172;
+  --color-brand: #2952e3;
+  --color-brand-hover: #1f3fc0;
+  --color-brand-soft: #e2e9fd;
+  --color-gold: #b5790a;
+  --color-gold-soft: #faf1dc;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 25%, transparent);
+}
+
+/* Rendered markdown inside an assistant answer card. */
+.answer-body p {
+  margin-bottom: 0.75em;
+}
+.answer-body p:last-child {
+  margin-bottom: 0;
+}
+.answer-body strong {
+  font-weight: 600;
+}
+.answer-body ul,
+.answer-body ol {
+  margin: 0.5em 0 0.75em 1.25em;
+}
+.answer-body ul {
+  list-style: disc;
+}
+.answer-body ol {
+  list-style: decimal;
+}
+.answer-body li {
+  margin-bottom: 0.25em;
+}
+.answer-body code {
+  background: var(--color-brand-soft);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+.answer-body a {
+  color: var(--color-brand);
+  text-decoration: underline;
+}

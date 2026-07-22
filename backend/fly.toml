@@ -1,0 +1,47 @@
+# Template — after `fly launch --no-deploy` (see README § Deploying the backend),
+# fly will rewrite the `app` name and `[[vm]]` section for your account/region.
+# The [mounts] and [[services]] blocks below are what actually matter; keep them.
+
+app = "askly-backend"          # fly launch will ask you to confirm/rename this
+primary_region = "iad"          # pick the region closest to your users
+
+[build]
+
+[env]
+  PORT = "8000"
+
+# Persistent volume for SQLite + Chroma + uploaded files — without this, every
+# redeploy or restart wipes /app/data (Fly containers have an ephemeral
+# filesystem by default). Create it once with:
+#   fly volumes create askly_data --size 1 --region iad
+[mounts]
+  source = "askly_data"
+  destination = "/app/data"
+
+[[services]]
+  internal_port = 8000
+  protocol = "tcp"
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [[services.http_checks]]
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
